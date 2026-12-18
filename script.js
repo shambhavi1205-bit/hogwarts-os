@@ -5,7 +5,7 @@ setInterval(function () {
 function dragElement(element) {
     var initialX = 0;
     var initialY = 0;
-    var handle = document.getElementById("header");
+    var handle = element.querySelector(".header");
 
     handle.onmousedown = startDragging;
 
@@ -34,8 +34,8 @@ function moveElement(e) {
     }
 }
 
+//dragging the welcome window and opening and closing it
 dragElement(document.getElementById("welcome"));
-
 
 let welcomeScreen = document.querySelector("#welcome")
 
@@ -47,9 +47,9 @@ function openWindow(element) {
     element.style.display = "block"
 }
 
-let welcomeclose = document.querySelector("#close")
+let welcomeclose = document.querySelector("#welcomeclose")
 
-let welcomeopen = document.querySelector("#open")
+let welcomeopen = document.querySelector("#welcomeopen")
 
 welcomeclose.addEventListener("click", function() {
     closeWindow(welcomeScreen);
@@ -58,3 +58,67 @@ welcomeclose.addEventListener("click", function() {
 welcomeopen.addEventListener("click", function() {
     openWindow(welcomeScreen);
 });
+
+
+//dragging the notes window and opening and closing it
+dragElement(document.getElementById("notes"));
+
+let notesScreen = document.querySelector("#notes")
+
+function closeWindow(element) {
+    element.style.display = "none"
+}
+
+function openWindow(element) {
+    element.style.display = "block"
+}
+
+let notesclose = document.querySelector("#notesclose")
+
+let notesopen = document.querySelector("#notesopen")
+
+notesclose.addEventListener("click", function() {
+    closeWindow(notesScreen);
+});
+
+notesopen.addEventListener("click", function() {
+    openWindow(notesScreen);
+});
+
+//window on top
+let biggestIndix = 1;
+
+function addWindowTapHandling(element) {
+    element.addEventListener("mousedown", () =>
+        handleWindowTap(element)
+    )
+}
+
+function handleWindowTap(element) {
+    biggestIndix++;
+    element.style.zIndex = biggestIndix;
+}
+
+function openWindow(element) {
+    element.style.display = "block";
+    biggestIndix++;
+    element.style.zIndex = biggestIndix;
+}
+
+var topBar = document.querySelector("#top");
+
+function openWindow(element) {
+    element.style.display = "block";
+    biggestIndix++;
+    element.style.zIndex = biggestIndix;
+    topBar.style.zIndex = biggestIndix + 1;
+}
+
+function handleWindowTap(element) {
+    biggestIndix++;
+    element.style.zIndex = biggestIndix;
+    topBar.style.zIndex = biggestIndix + 1;
+    deselectIcon(selectedIcon);
+}
+
+//notes 

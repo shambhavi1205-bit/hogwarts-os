@@ -8,21 +8,41 @@
     </head>
 
     <body>
-        <div class="top-bar">
-            <p id="open">HogwartsOS</p>
+        <div id="top"class="top-bar">
+            <p>HogwartsOS</p>
+            <button id="welcomeopen" class="open">Welcome</button>
+        <button id="notesopen" class="open">Notes</button>
         </div>
 
-        <div id="welcome"class="welcome">
-            <div id="header" class="welcomeheader">
-                <h4>Daily Prophet Welcome</h4>
-                <div id="close" class="close"></div>
+        <div id="welcome" class="window">
+            <div class="header">
+                <h4>The Daily Prophet</h4>
+                <div id="welcomeclose" class="close"></div>
             </div>
             <h1>HogwartsOS</h1>
             <p>It's the start of a new school year, and already eccentric Albus Dumbledore has proceeded to create a digital system for Hogwarts. A school of magic, no less! He has cheerfully assured that it will be able to keep track of every schedule, organize, notes, and teach spells. Yet the anxious Ministry of Magic is whispering is this a clever plot to find all of the castle's secrets...or to fool our Minister? Step in - if you dare. - Rita Skeeter</p>
             <button>step in</button>
         </div>
 
+        <div id="notes" class="window">
+            <div class="header">
+                <h4>Notes</h4>
+                <div id="notesclose" class="close"></div>
+            </div>
+            <div class="notes-container">
+                <h1>Notes</h1>
+                <textarea id="noteinput" placeholder="write your text here..."></textarea>
+                <button id="savenote">Save</button>
+                <div id="notecontainer"></div>
+            </div>
+        </div>
+
+        <button id="welcomeopen" class="open">Welcome</button>
+        <button id="notesopen" class="open">Notes</button>
+
         <div class="bottom-bar">
             <p id="time"></p>
         </div>
+        </div>
     </body>
+</html>
